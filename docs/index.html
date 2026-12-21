@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cherry MW5500 Battery Tray</title>
+<style>
+:root{color-scheme:light dark;font-family:system-ui,"Microsoft YaHei",sans-serif;line-height:1.65}
+body{margin:0;background:Canvas;color:CanvasText}
+main{max-width:850px;margin:0 auto;padding:28px 32px 64px}
+nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid color-mix(in srgb,CanvasText 18%,transparent)}
+nav a,nav button{font:inherit;cursor:pointer;border-radius:6px;padding:8px 14px;text-decoration:none}
+nav a{background:#27674f;color:#fff}
+nav button{border:1px solid color-mix(in srgb,CanvasText 30%,transparent);color:CanvasText;background:Canvas}
+nav button[aria-pressed=true]{background:CanvasText;color:Canvas}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.2;margin:32px 0 12px}
+h2{font-size:1.45rem;margin:32px 0 12px;border-bottom:1px solid color-mix(in srgb,CanvasText 15%,transparent)}
+a{color:LinkText}img{max-width:100%;height:auto}
+pre{overflow:auto;padding:16px;background:color-mix(in srgb,CanvasText 7%,Canvas);border-radius:6px}
+td,th{padding:7px 10px;border:1px solid color-mix(in srgb,CanvasText 20%,transparent)}table{border-collapse:collapse}
+@media(max-width:540px){main{padding:18px 16px 40px}}
+</style>
+</head>
+<body><main>
+<nav aria-label="Language and download">
+<a id="download" href="https://github.com/ohimlost/cherry-mw5500-battery-tray/releases/latest">Download</a>
+<a id="source" href="https://github.com/ohimlost/cherry-mw5500-battery-tray">GitHub</a>
+<button type="button" id="en-button" aria-pressed="true">English</button>
+<button type="button" id="zh-button" aria-pressed="false">简体中文</button>
+</nav>
+<article id="en" lang="en"><h1 id="cherry-mw5500-battery-tray">Cherry MW5500 Battery Tray</h1>
+<p>A Windows system tray utility dedicated to the CHERRY MW5500 wireless mouse. Check battery level through the 2.4 GHz receiver without opening CHERRY Fusion.</p>
+
+<h2 id="screenshots">Screenshots</h2>
+<img src="images/MW5500-tray.png" alt="Windows tray at 79 percent">
+<p>Actual Windows tray at 79%.</p>
+<img src="images/MW5500-icon-styles.png" alt="Three tray icon styles" width="192">
+<p>Mouse outline · Large percentage · Mouse with percentage</p>
+<img src="images/MW5500-details-en.png" width="600" alt="Battery details window">
+<h2 id="features">Features</h2>
+<ul>
+<li>Three tray icons: mouse outline, large percentage, or percentage inside the mouse outline.</li>
+<li>Green while charging and red when the battery is low.</li>
+<li>Double-click the tray icon to view the battery level, report timestamp, and raw HID report.</li>
+<li>Stale values are hidden until fresh reports arrive.</li>
+<li>Optional launch at sign-in, reconnect, and uninstall.</li>
+<li>No administrator privileges, extra drivers, or network access. All data stays on the PC.</li>
+</ul>
+<h2 id="installation">Installation</h2>
+<p>Download the installer or portable ZIP from <a href="https://github.com/ohimlost/cherry-mw5500-battery-tray/releases/latest">Releases</a>. Run the installer or extract the ZIP and launch CherryMouseBattery.exe.</p>
+<p>Plug in the MW5500 2.4 GHz receiver. Right-click the tray icon to select a display style.</p>
+<h2 id="compatibility">Compatibility</h2>
+<ul>
+<li>Windows 10/11 x64 and .NET Framework 4.7.2 or later.</li>
+<li>CHERRY MW5500 with a 2.4 GHz wireless receiver.</li>
+<li>Automatic language selection: Chinese on Chinese-language Windows, English on all other systems.</li>
+</ul>
+<p>The utility passively listens for FF11 HID battery reports and displays the reported percentage. Independent reports confirm readings at startup, reconnection, and significant battery changes. The current percentage is hidden after 90 seconds without a fresh report.</p>
+<h2 id="build">Build</h2>
+<p>On Windows, run these PowerShell commands:</p>
+<pre><code>powershell -ExecutionPolicy Bypass -File .\Build.ps1
+powershell -ExecutionPolicy Bypass -File .\Build-Setup.ps1
+</code></pre>
+<p>Output files are placed in the build directory.</p>
+<p>Diagnostic data: %LOCALAPPDATA%\CherryMouseBattery</p>
+<h2 id="license">License</h2>
+<p><a href="https://github.com/ohimlost/cherry-mw5500-battery-tray/blob/main/LICENSE">MIT</a> · Independent, unofficial utility.</p>
+</article>
+<article id="zh" lang="zh-CN" hidden><h1 id="cherry-mw5500-battery-tray">Cherry MW5500 Battery Tray</h1>
+<p>专为 CHERRY MW5500 设计的 Windows 托盘电量工具。通过 2.4 GHz 接收器读取电量，无需打开 CHERRY Fusion。</p>
+
+<h2 id="section">截图</h2>
+<img src="images/MW5500-tray.png" alt="实机托盘电量 79%">
+<p>实机托盘电量 79%。</p>
+<img src="images/MW5500-icon-styles.png" alt="三种托盘图标样式" width="192">
+<p>简约鼠标 · 大数字 · 鼠标内嵌数字</p>
+<img src="images/MW5500-details.png" width="600" alt="电量详情窗口">
+<h2 id="section-1">功能</h2>
+<ul>
+<li>三种图标：鼠标轮廓、大数字、鼠标内嵌数字。</li>
+<li>充电时显示绿色，低电量时显示红色。</li>
+<li>双击托盘图标查看当前电量、报告时间和原始 HID 数据。</li>
+<li>电量数据过期时隐藏数字，收到新报告后自动恢复。</li>
+<li>支持开机自启、重新连接和卸载。</li>
+<li>无需管理员权限或额外驱动，所有数据保存在本地。</li>
+</ul>
+<h2 id="section-2">安装</h2>
+<p>从 <a href="https://github.com/ohimlost/cherry-mw5500-battery-tray/releases/latest">Releases</a> 下载：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CherryMouseBattery-Setup-1.2.2.exe</td>
+<td>安装版，支持开机自启和卸载</td>
+</tr>
+<tr>
+<td>CherryMouseBattery-Portable-1.2.2.zip</td>
+<td>便携版，解压后运行 CherryMouseBattery.exe</td>
+</tr>
+</tbody>
+</table>
+<p>连接 MW5500 的 2.4 GHz 接收器，即可在系统托盘查看电量。右键图标可切换图标样式。</p>
+<h2 id="section-3">兼容性</h2>
+<ul>
+<li>Windows 10/11 x64，.NET Framework 4.7.2 或以上。</li>
+<li>CHERRY MW5500 2.4 GHz 无线连接。</li>
+<li>界面自动适配系统语言：中文系统显示中文，其他语言默认英语。</li>
+</ul>
+<p>程序被动监听接收器的 HID FF11 电量报告，显示设备直接上报的百分比。启动、重连或电量突变时需要独立报告确认，90 秒没有新报告时隐藏当前百分比。</p>
+<h2 id="section-4">编译</h2>
+<p>在 Windows PowerShell 中运行：</p>
+<pre><code>powershell -ExecutionPolicy Bypass -File .\Build.ps1
+powershell -ExecutionPolicy Bypass -File .\Build-Setup.ps1
+</code></pre>
+<p>编译后的文件保存在 build 目录中。</p>
+<p>诊断数据目录为 %LOCALAPPDATA%\CherryMouseBattery。</p>
+<h2 id="section-5">许可证</h2>
+<p><a href="https://github.com/ohimlost/cherry-mw5500-battery-tray/blob/main/LICENSE">MIT</a> · 第三方独立工具。</p>
+</article>
+</main>
+<script>
+(function(){
+  const en=document.getElementById('en');
+  const zh=document.getElementById('zh');
+  const enButton=document.getElementById('en-button');
+  const zhButton=document.getElementById('zh-button');
+  const download=document.getElementById('download');
+  function select(lang,remember){
+    const chinese=lang==='zh';
+    en.hidden=chinese;zh.hidden=!chinese;
+    document.documentElement.lang=chinese?'zh-CN':'en';
+    enButton.setAttribute('aria-pressed',String(!chinese));
+    zhButton.setAttribute('aria-pressed',String(chinese));
+    download.textContent=chinese?'下载':'Download';
+    if(remember)try{localStorage.setItem('mw5500-language',lang)}catch(e){}
+  }
+  let saved;
+  try{saved=localStorage.getItem('mw5500-language')}catch(e){}
+  const preferred=(navigator.languages&&navigator.languages[0])||navigator.language||'en';
+  select(saved==='zh'||saved==='en'?saved:/^zh(?:-|$)/i.test(preferred)?'zh':'en',false);
+  enButton.addEventListener('click',()=>select('en',true));
+  zhButton.addEventListener('click',()=>select('zh',true));
+})();
+</script>
+</body></html>

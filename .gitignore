@@ -1,0 +1,9 @@
+build/
+*.user
+*.suo
+*.pdb
+*.log
+*.jsonl
+current.json
+diagnostics-error.json
+last-error.txt
